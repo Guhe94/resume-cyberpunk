@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人简历 · 邱帅 · Cyberpunk</title>
+<meta name="description" content="个人简历 - 教育背景、校园经历、实习经历、个人技能、个人荣誉">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<style>
+  :root {
+    --bg: #05060a;
+    --bg-soft: #0a0c14;
+    --panel: rgba(16, 20, 36, 0.85);
+    --panel-2: rgba(24, 30, 52, 0.9);
+    --border: #1e2a45;
+    --text: #d7e2ff;
+    --text-dim: #8fa0c4;
+    --text-faint: #5a6a8c;
+    --accent: #00f0ff;
+    --accent-2: #ff2fd6;
+    --accent-3: #b300ff;
+    --glow: rgba(0, 240, 255, 0.5);
+    --radius: 2px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  /* 赛博背景：网格 + 扫描线 + 光晕 */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(900px 600px at 12% -10%, rgba(0,240,255,0.12), transparent 60%),
+      radial-gradient(800px 600px at 100% 8%, rgba(255,47,214,0.10), transparent 60%),
+      radial-gradient(700px 700px at 50% 120%, rgba(179,0,255,0.10), transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,240,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,240,255,0.04) 1px, transparent 1px);
+    background-size: 42px 42px;
+    pointer-events: none;
+    z-index: 0;
+    mask-image: radial-gradient(ellipse at 50% 0%, rgba(0,0,0,1), rgba(0,0,0,0.4));
+  }
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===== 顶部导航 ===== */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(10px);
+    background: rgba(5, 6, 10, 0.75);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    text-shadow: 0 0 12px var(--glow);
+    text-transform: uppercase;
+  }
+  .nav-logo span { color: var(--accent-2); }
+  .nav-links { display: flex; gap: 26px; }
+  .nav-links a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: color .2s, text-shadow .2s;
+  }
+  .nav-links a:hover {
+    color: var(--accent);
+    text-shadow: 0 0 10px var(--glow);
+  }
+  @media (max-width: 720px) {
+    .nav-links { display: none; }
+  }
+
+  /* ===== 英雄区 / 个人信息 ===== */
+  .hero {
+    padding: 72px 0 48px;
+  }
+  .profile {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+  .avatar {
+    width: 132px;
+    height: 132px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    position: relative;
+    background: linear-gradient(135deg, var(--accent), var(--accent-3));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    font-weight: 800;
+    color: #fff;
+    overflow: hidden;
+    box-shadow: 0 0 30px var(--glow), 0 0 60px rgba(255,47,214,0.3);
+    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .profile-info h1 {
+    font-size: 46px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    line-height: 1.2;
+    text-shadow: 0 0 18px rgba(0,240,255,0.5);
+  }
+  .profile-info .tagline {
+    color: var(--text-dim);
+    font-size: 16px;
+    margin-top: 10px;
+    letter-spacing: 0.5px;
+  }
+  .profile-info .tagline em {
+    font-style: normal;
+    color: var(--accent-2);
+    text-shadow: 0 0 10px rgba(255,47,214,0.5);
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 32px;
+    margin-top: 24px;
+    max-width: 620px;
+  }
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-dim);
+    font-size: 14.5px;
+  }
+  .meta-item .ico {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: var(--accent);
+    filter: drop-shadow(0 0 6px var(--glow));
+  }
+  .meta-item a { color: var(--text-dim); text-decoration: none; }
+  .meta-item a:hover { color: var(--accent); text-shadow: 0 0 8px var(--glow); }
+  @media (max-width: 720px) {
+    .profile { flex-direction: column; align-items: flex-start; gap: 24px; }
+    .profile-info h1 { font-size: 34px; }
+    .meta-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ===== 板块通用 ===== */
+  section.block { padding: 40px 0; }
+  .block-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .block-head .idx {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 10px var(--glow);
+    font-family: 'Courier New', monospace;
+  }
+  .block-head h2 {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-shadow: 0 0 14px rgba(0,240,255,0.35);
+  }
+  .block-head .line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    box-shadow: 0 0 8px var(--glow);
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 30px;
+    margin-bottom: 18px;
+    position: relative;
+    transition: transform .25s, border-color .25s, box-shadow .25s;
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(0,240,255,0.05), transparent 40%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .card > * { position: relative; z-index: 1; }
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    box-shadow: 0 0 22px rgba(0,240,255,0.25), 0 18px 44px rgba(0,0,0,0.5);
+  }
+  .card-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-bottom: 10px;
+  }
+  .card-top h3 { font-size: 18px; font-weight: 700; letter-spacing: 0.5px; }
+  .card-top .sub {
+    color: var(--accent-2);
+    font-weight: 600;
+    font-size: 15px;
+    text-shadow: 0 0 8px rgba(255,47,214,0.4);
+  }
+  .card-top .time { color: var(--text-faint); font-size: 13.5px; font-family: 'Courier New', monospace; }
+  .card p, .card li { color: var(--text-dim); font-size: 15px; }
+  .card ul { list-style: none; padding-left: 0; }
+  .card ul li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 8px;
+  }
+  .card ul li::before {
+    content: "▸";
+    position: absolute;
+    left: 2px;
+    top: 0;
+    color: var(--accent);
+    text-shadow: 0 0 8px var(--glow);
+  }
+
+  /* 技能标签 */
+  .skill-group {
+    margin-bottom: 24px;
+  }
+  .skill-group:last-child {
+    margin-bottom: 0;
+  }
+  .skill-group h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-shadow: 0 0 8px var(--glow);
+  }
+  .skill-group h4::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--accent-2), transparent);
+  }
+  /* 技能卡片（带熟练度） */
+  .skill-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  @media (max-width: 720px) {
+    .skill-grid { grid-template-columns: 1fr; }
+  }
+  .skill-card {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    transition: all .25s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+  .skill-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 18px rgba(0,240,255,0.3);
+    transform: translateY(-2px);
+  }
+  .skill-card .sk-name {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .skill-card .sk-name span {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text);
+    letter-spacing: 0.5px;
+  }
+  .skill-card .sk-name .lv {
+    font-size: 12px;
+    color: var(--accent-2);
+    font-weight: 600;
+    text-shadow: 0 0 6px rgba(255,47,214,0.5);
+  }
+  .skill-bar {
+    height: 6px;
+    border-radius: 100px;
+    background: var(--border);
+    overflow: hidden;
+  }
+  .skill-bar .fill {
+    height: 100%;
+    border-radius: 100px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    box-shadow: 0 0 12px var(--glow);
+    width: 0;
+    transition: width 1s ease;
+  }
+
+  /* 荣誉 */
+  .honor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  @media (max-width: 720px) {
+    .honor-grid { grid-template-columns: 1fr; }
+  }
+  .honor-item {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    height: 100%;
+  }
+  .honor-item .ico {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 2px;
+    background: linear-gradient(135deg, rgba(0,240,255,0.2), rgba(255,47,214,0.2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    box-shadow: 0 0 16px rgba(0,240,255,0.25);
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+  .honor-item h4 { font-size: 15.5px; font-weight: 600; line-height: 1.4; }
+  .honor-item .time {
+    color: var(--accent-2);
+    font-size: 13px;
+    margin-top: 4px;
+    font-family: 'Courier New', monospace;
+    text-shadow: 0 0 6px rgba(255,47,214,0.5);
+  }
+  .honor-item .desc { color: var(--text-dim); font-size: 13.5px; margin-top: 6px; }
+
+  /* 页脚 */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 0;
+    margin-top: 40px;
+    text-align: center;
+    color: var(--text-faint);
+    font-size: 13.5px;
+  }
+  footer .qr-hint { margin-top: 8px; color: var(--text-dim); }
+  footer .brand {
+    color: var(--accent);
+    letter-spacing: 3px;
+    text-shadow: 0 0 10px var(--glow);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="nav-logo">邱帅<span>//</span>RESUME</div>
+    <nav class="nav-links">
+      <a href="#about">关于我</a>
+      <a href="#education">教育背景</a>
+      <a href="#campus">校园经历</a>
+      <a href="#intern">实习经历</a>
+      <a href="#work">工作经历</a>
+      <a href="#skills">个人技能</a>
+      <a href="#honors">个人荣誉</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- 个人信息 -->
+  <section class="hero" id="about">
+    <div class="profile">
+      <div class="avatar" id="avatarBox"><img src="avatar.jpg" alt="邱帅的头像"></div>
+      <div class="profile-info">
+        <h1>邱帅</h1>
+        <p class="tagline">大数据管理与应用专业 · 专注数据分析与后台运营</p>
+        <div class="meta-grid">
+          <div class="meta-item">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-5.1 7-11a7 7 0 1 0-14 0c0 5.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <span>居住地：重庆南岸</span>
+          </div>
+          <div class="meta-item">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <span>生日：1999-09</span>
+          </div>
+          <div class="meta-item">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
+            <a href="mailto:2125525116@qq.com">2125525116@qq.com</a>
+          </div>
+          <div class="meta-item">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>电话：13002879160</span>
+          </div>
+          <div class="meta-item">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span>微信：guhe994</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 教育背景 -->
+  <section class="block" id="education">
+    <div class="block-head">
+      <span class="idx">01</span>
+      <h2>教育背景</h2>
+      <div class="line"></div>
+    </div>
+    <div class="card">
+      <div class="card-top">
+        <h3>重庆移通学院</h3>
+        <span class="sub">大数据管理与应用 · 本科 · 全日制</span>
+        <span class="time">2022.09 - 2024.06</span>
+      </div>
+      <ul>
+        <li>GPA 3.7 / 4.0，专业成绩名列前茅，具备扎实的数据分析理论基础</li>
+        <li>主修课程：数据挖掘、数据分析、数据清洗、大数据分析、商科教育</li>
+        <li>系统掌握从数据采集、清洗到建模分析、可视化呈现的完整链路，并能将数据洞察与商业场景相结合</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-top">
+        <h3>重庆城市管理职业学院</h3>
+        <span class="sub">软件技术 · 专科 · 全日制</span>
+        <span class="time">2019.09 - 2022.06</span>
+      </div>
+      <ul>
+        <li>主修课程：软件开发、C语言、JAVA、MYSQL</li>
+        <li>打下扎实的编程与数据库基础，具备良好的工程思维和代码实现能力</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 校园经历 -->
+  <section class="block" id="campus">
+    <div class="block-head">
+      <span class="idx">02</span>
+      <h2>校园经历</h2>
+      <div class="line"></div>
+    </div>
+    <div class="card">
+      <div class="card-top">
+        <h3>校助理室</h3>
+        <span class="sub">辅导员助理</span>
+        <span class="time">2022.10 - 2024.06</span>
+      </div>
+      <ul>
+        <li>独立管理维护 300 名学生的档案与记录，建立规范的数据更新机制，确保信息及时、准确，累计完成 50 次档案审核</li>
+        <li>协助辅导员策划并组织 10 次学习技巧分享交流会，惠及 200 余名学生，有效营造了良好的学习氛围</li>
+        <li>协办 5 次心理健康讲座，全程负责活动统筹与现场协调，学生出席率高达 95%</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 实习经历 -->
+  <section class="block" id="intern">
+    <div class="block-head">
+      <span class="idx">03</span>
+      <h2>实习经历</h2>
+      <div class="line"></div>
+    </div>
+    <div class="card">
+      <div class="card-top">
+        <h3>万达影院</h3>
+        <span class="sub">后台数据分析</span>
+        <span class="time">2022.09 - 2022.11</span>
+      </div>
+      <ul>
+        <li>参与会员管理与用户分析相关工作，深入理解用户行为与消费偏好</li>
+        <li>定期整理并清洗后台业务数据，输出清晰的数据结论，辅助团队洞察用户需求与消费意向，为运营决策提供数据支撑</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 工作经历 -->
+  <section class="block" id="work">
+    <div class="block-head">
+      <span class="idx">04</span>
+      <h2>工作经历</h2>
+      <div class="line"></div>
+    </div>
+    <div class="card">
+      <div class="card-top">
+        <h3>重庆澜悦里酒店（观音桥金源时代店）</h3>
+        <span class="sub">线上后台房源管理分流</span>
+        <span class="time">2025.03 - 2026.11</span>
+      </div>
+      <ul>
+        <li>负责酒店线上房源数据的实时采集、清洗与房态动态监控，统一维护多个 OTA 渠道的房源信息与价格一致性，确保房源信息准确率与及时更新率稳定在 98% 以上，杜绝超售与空置损耗</li>
+        <li>基于历史订单、房态日历与渠道数据制定差异化房源分配策略，通过优惠房源定向引流与房型组合优化，推动线上渠道曝光量提升约 40%，订单转化率提升约 15 个百分点，平均入住率维持在 80% 以上</li>
+        <li>在节假日等客流高峰时段，实时监控房态与价格波动，输出数据支撑的排房与决策建议，保障高峰期房源调度平稳有序，满房率峰值达 95%，无超售投诉</li>
+        <li>与前台、销售、房务等团队建立房源信息同步机制，梳理并统一房源数据口径，减少信息不对称造成的空置与超卖，渠道对账差错率控制在 0.5% 以内</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-top">
+        <h3>金豆医疗科技（重庆）有限公司</h3>
+        <span class="sub">重庆大坪医院医保系统迭代</span>
+        <span class="time">2024.04 - 2024.07</span>
+      </div>
+      <ul>
+        <li>参与医院医保系统版本迭代，负责国家版本分组器（DRG/DIP 相关）的部署、配置与校验，确保医院端与国家医保标准完全一致、零差异，规避因分组偏差导致的结算风险</li>
+        <li>系统梳理医院医保业务流程，逐项排查可能存在的违法违规风险操作环节，形成风险清单并推动整改闭环，累计输出合规分析报告 12 份，辅助医院通过相关检查</li>
+        <li>在医院与医保局政策过渡阶段，负责与医保局对接沟通，按时出具医保结算数据报告，保障系统平滑切换、业务不断档，医保结算差异率控制在 1% 以内</li>
+        <li>负责医保数据的整理、清洗与分析，将数据洞察转化为可读的报告结论，为医院管理层与医保局双方提供清晰、准确的数据依据，支撑费用控制与政策执行决策</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 个人技能 -->
+  <section class="block" id="skills">
+    <div class="block-head">
+      <span class="idx">05</span>
+      <h2>个人技能</h2>
+      <div class="line"></div>
+    </div>
+    <div class="card">
+      <div class="skill-group">
+        <h4>数据分析与办公</h4>
+        <div class="skill-grid">
+          <div class="skill-card">
+            <div class="sk-name"><span>Excel</span><span class="lv">熟练</span></div>
+            <div class="skill-bar"><div class="fill" data-w="85"></div></div>
+          </div>
+          <div class="skill-card">
+            <div class="sk-name"><span>Word</span><span class="lv">熟练</span></div>
+            <div class="skill-bar"><div class="fill" data-w="85"></div></div>
+          </div>
+          <div class="skill-card">
+            <div class="sk-name"><span>Office</span><span class="lv">熟练</span></div>
+            <div class="skill-bar"><div class="fill" data-w="80"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>设计与创意</h4>
+        <div class="skill-grid">
+          <div class="skill-card">
+            <div class="sk-name"><span>Ps</span><span class="lv">熟练</span></div>
+            <div class="skill-bar"><div class="fill" data-w="80"></div></div>
+          </div>
+          <div class="skill-card">
+            <div class="sk-name"><span>Ai</span><span class="lv">熟练</span></div>
+            <div class="skill-bar"><div class="fill" data-w="80"></div></div>
+          </div>
+          <div class="skill-card">
+            <div class="sk-name"><span>Canva</span><span class="lv">熟练</span></div>
+            <div class="skill-bar"><div class="fill" data-w="85"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>编程与数据库</h4>
+        <div class="skill-grid">
+          <div class="skill-card">
+            <div class="sk-name"><span>JAVA</span><span class="lv">了解</span></div>
+            <div class="skill-bar"><div class="fill" data-w="65"></div></div>
+          </div>
+          <div class="skill-card">
+            <div class="sk-name"><span>C语言</span><span class="lv">了解</span></div>
+            <div class="skill-bar"><div class="fill" data-w="65"></div></div>
+          </div>
+          <div class="skill-card">
+            <div class="sk-name"><span>MySQL</span><span class="lv">了解</span></div>
+            <div class="skill-bar"><div class="fill" data-w="70"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 个人荣誉 -->
+  <section class="block" id="honors">
+    <div class="block-head">
+      <span class="idx">06</span>
+      <h2>个人荣誉</h2>
+      <div class="line"></div>
+    </div>
+    <div class="honor-grid">
+      <div class="card">
+        <div class="honor-item">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15a7 7 0 1 0 0-14 7 7 0 0 0 0 14z"/><path d="M8.21 13.89 7 23l5-3 5 3-1.21-9.12"/></svg>
+          </div>
+          <div>
+            <h4>2024 年度优秀毕业生称号</h4>
+            <div class="time">2024</div>
+            <p class="desc">本科阶段综合表现优异，获评校级优秀毕业生</p>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="honor-item">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg>
+          </div>
+          <div>
+            <h4>完满教育优秀毕业生</h4>
+            <div class="time">2024</div>
+            <p class="desc">全面发展、完满教育实践成果突出</p>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="honor-item">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15a7 7 0 1 0 0-14 7 7 0 0 0 0 14z"/><path d="M8.21 13.89 7 23l5-3 5 3-1.21-9.12"/></svg>
+          </div>
+          <div>
+            <h4>2022 年度优秀学生称号</h4>
+            <div class="time">2022</div>
+            <p class="desc">学业与综合能力突出，获评年度优秀学生</p>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="honor-item">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4.5 12.5H11L9.5 22 19 10.5H12.5L13 2z"/></svg>
+          </div>
+          <div>
+            <h4>互联网创新创业优秀奖</h4>
+            <div class="time">竞赛奖项</div>
+            <p class="desc">参与互联网创新创业项目并获奖，具备创新与实践能力</p>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="honor-item">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+          </div>
+          <div>
+            <h4>营地教育中心优秀学员奖</h4>
+            <div class="time">荣誉称号</div>
+            <p class="desc">在营地教育实践活动中表现优异，获评优秀学员</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="container">
+    <p>© 2026 <span class="brand">邱帅</span> · PERSONAL RESUME</p>
+    <p class="qr-hint">扫码或点击链接即可查看 · 期待与您交流</p>
+  </div>
+</footer>
+
+<script>
+  // 技能进度条动画：进入视口后填充到目标宽度
+  (function () {
+    const bars = document.querySelectorAll('.skill-bar .fill');
+    if (!bars.length) return;
+    const io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const w = el.getAttribute('data-w') || '0';
+          el.style.width = w + '%';
+          io.unobserve(el);
+        }
+      });
+    }, { threshold: 0.3 });
+    bars.forEach(function (b) { io.observe(b); });
+  })();
+</script>
+</body>
+</html>
